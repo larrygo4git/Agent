@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "causal-observability-agent"
+version = "0.1.0"
+description = "A portfolio-ready Causal Observability Agent for metric anomaly RCA and causal inference."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Your Name" }]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+app = ["streamlit>=1.36"]
+langgraph = ["langgraph>=0.2"]
+
+[project.scripts]
+causal-observability-demo = "causal_observability.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
